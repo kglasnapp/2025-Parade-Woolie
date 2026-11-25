@@ -138,8 +138,8 @@ public class Drivetrain extends SubsystemBase {
         }
         double sensitivity = 1.0;
 
-        rightJoy = Robot.oi.rightJoySpeed();
-        leftJoy = Robot.oi.leftJoySpeed();
+        rightJoy = Robot.oi.leftJoySpeed();
+        leftJoy = Robot.oi.rightJoySpeed();
 
         if (targetAngle != null) {
             // If Drive straight active make adjustments
@@ -158,8 +158,8 @@ public class Drivetrain extends SubsystemBase {
         if (showDriveLog && Robot.count % 100 == 0) {
             logf("Joy L:%.2f R:%.2f\n", leftJoy, rightJoy);
         }
-        setLeftMotor(leftJoy);
-        setRightMotor(rightJoy);
+        setLeftMotor(-leftJoy);
+        setRightMotor(-rightJoy);
     }
 
     void driveStraight() {

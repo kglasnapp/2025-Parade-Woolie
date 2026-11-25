@@ -70,9 +70,9 @@ public class Robot extends TimedRobot {
   public static VisionData vision;
   public static Optional<Alliance> alliance;
   public static OptionalInt location;
-  public static DriveMode driveMode = DriveMode.OPERATOR_MILD;
+  public static DriveMode driveMode = DriveMode.ARCADE_MILD;
   public static boolean driveJoy = false;
-  public static boolean driveArcade = false;
+  public static boolean driveArcade = true;
   public static Lidar lidar;
   public static UDPReceiver udp;
   PowerDistribution PDH = new PowerDistribution();
