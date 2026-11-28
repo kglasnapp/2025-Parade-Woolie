@@ -164,15 +164,16 @@ public class Drivetrain extends SubsystemBase {
 
     void driveStraight() {
         double error = Robot.yaw - targetAngle;
+        error *= -1;
         if (error > 10) {
             logf("!!!!! Drive Straight error too positive diff:%.1f yaw:%.1f target:%.3f\n", error,
                     yaw, targetAngle);
-            error = 5;
+            error = -5;
         }
         if (error < -10) {
             logf("!!!!! Drive Straight error too negative diff:%.1f yaw:%.1f target:%.3f\n", error,
                     yaw, targetAngle);
-            error = -5;
+            error = +5;
         }
         // Adjsut speed if too fast
         double averageJoy = (rightJoy + leftJoy) / 1.0;
